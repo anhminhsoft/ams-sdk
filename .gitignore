@@ -1,0 +1,12 @@
+/.build/
+/.swiftpm/
+/android/.gradle/
+/android/.kotlin/
+/android/build/
+/python/.venv/
+/python/build/
+/python/dist/
+/typescript/dist/
+/typescript/node_modules/
+__pycache__/
+*.egg-info/
