@@ -7,7 +7,7 @@ import java.util.UUID
 import org.json.JSONException
 import org.json.JSONObject
 
-class AMSoft(apiKey: String, baseUrl: String = "https://amsoft.vn") {
+class AMS(apiKey: String, baseUrl: String = "https://amsoft.vn") {
     private val key = apiKey.trim()
 
     init {
@@ -20,7 +20,7 @@ class AMSoft(apiKey: String, baseUrl: String = "https://amsoft.vn") {
     )
 }
 
-class AMSoftError(
+class AMSError(
     val status: Int,
     val code: String,
     message: String,
@@ -70,7 +70,7 @@ class Speech internal constructor(
                 val error = connection.errorStream?.bufferedReader()?.use {
                     parseObject(it.readText())?.optJSONObject("error")
                 }
-                throw AMSoftError(
+                throw AMSError(
                     status,
                     error?.optString("code", "http_error") ?: "http_error",
                     error?.optString("message").orEmpty().ifBlank {
@@ -85,7 +85,7 @@ class Speech internal constructor(
             try {
                 return PronunciationAssessment.decode(JSONObject(payload))
             } catch (_: JSONException) {
-                throw AMSoftError(
+                throw AMSError(
                     status,
                     "invalid_response",
                     "AMSoft API returned an invalid assessment.",

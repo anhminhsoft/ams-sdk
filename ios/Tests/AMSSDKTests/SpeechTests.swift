@@ -3,7 +3,7 @@ import Foundation
 import FoundationNetworking
 #endif
 import XCTest
-import AMSoftSDK
+import AMSSDK
 
 private final class QuotaResponse: URLProtocol, @unchecked Sendable {
     override class func canInit(with request: URLRequest) -> Bool { true }
@@ -45,7 +45,7 @@ final class SpeechTests: XCTestCase {
     func testExposesAPIErrors() async throws {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [QuotaResponse.self]
-        let client = try AMSoft(
+        let client = try AMS(
             apiKey: "example-key",
             session: URLSession(configuration: configuration)
         )
@@ -54,7 +54,7 @@ final class SpeechTests: XCTestCase {
                 audio: Data("RIFF".utf8), referenceText: "Good morning."
             )
             XCTFail("Expected the quota error")
-        } catch let error as AMSoftError {
+        } catch let error as AMSError {
             XCTAssertEqual(error.status, 429)
             XCTAssertEqual(error.code, "speech_quota")
             XCTAssertEqual(error.retryAfter, "9")

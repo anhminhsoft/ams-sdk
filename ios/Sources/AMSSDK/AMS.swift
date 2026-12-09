@@ -3,7 +3,7 @@ import Foundation
 import FoundationNetworking
 #endif
 
-public struct AMSoft: Sendable {
+public struct AMS: Sendable {
     public let speech: Speech
 
     public init(
@@ -21,7 +21,7 @@ public struct AMSoft: Sendable {
     }
 }
 
-public struct AMSoftError: LocalizedError, Sendable {
+public struct AMSError: LocalizedError, Sendable {
     public let status: Int
     public let code: String
     public let message: String
@@ -89,7 +89,7 @@ public struct Speech: Sendable {
         let decoder = JSONDecoder()
         if !(200..<300).contains(http.statusCode) {
             let error = try? decoder.decode(ErrorResponse.self, from: data)
-            throw AMSoftError(
+            throw AMSError(
                 status: http.statusCode,
                 code: error?.error.code ?? "http_error",
                 message: error?.error.message
@@ -100,7 +100,7 @@ public struct Speech: Sendable {
         guard let result = try? decoder.decode(
             PronunciationAssessment.self, from: data
         ) else {
-            throw AMSoftError(
+            throw AMSError(
                 status: http.statusCode,
                 code: "invalid_response",
                 message: "AMSoft API returned an invalid assessment.",

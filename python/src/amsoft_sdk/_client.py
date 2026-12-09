@@ -10,7 +10,7 @@ from ._types import PronunciationAssessment
 _PRONUNCIATION_PATH = "/api/v1/speech/pronunciation-assessment"
 
 
-class AMSoftError(Exception):
+class AMSError(Exception):
     """An HTTP error returned by the AMSoft API."""
 
     def __init__(
@@ -69,7 +69,7 @@ class _Speech:
                 error = {}
             code = error.get("code")
             message = error.get("message")
-            raise AMSoftError(
+            raise AMSError(
                 message if isinstance(message, str)
                 else f"AMSoft API returned HTTP {response.status_code}.",
                 status=response.status_code,
@@ -81,7 +81,7 @@ class _Speech:
             or type(result.get("score")) is not int
             or not isinstance(result.get("words"), list)
         ):
-            raise AMSoftError(
+            raise AMSError(
                 "AMSoft API returned an invalid assessment.",
                 status=response.status_code,
                 code="invalid_response",
@@ -90,7 +90,7 @@ class _Speech:
         return cast(PronunciationAssessment, result)
 
 
-class AMSoft:
+class AMS:
     """Client for the account-authenticated AMSoft API."""
 
     def __init__(

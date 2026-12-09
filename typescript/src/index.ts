@@ -44,12 +44,12 @@ export interface PronunciationRequest {
   signal?: AbortSignal;
 }
 
-export interface AMSoftOptions {
+export interface AMSOptions {
   apiKey: string;
   baseUrl?: string;
 }
 
-export class AMSoftError extends Error {
+export class AMSError extends Error {
   constructor(
     message: string,
     readonly status: number,
@@ -57,7 +57,7 @@ export class AMSoftError extends Error {
     readonly retryAfter: string | null = null,
   ) {
     super(message);
-    this.name = "AMSoftError";
+    this.name = "AMSError";
   }
 }
 
@@ -99,7 +99,7 @@ class Speech {
     const data = jsonObject(result);
     if (!response.ok) {
       const error = jsonObject(data?.error);
-      throw new AMSoftError(
+      throw new AMSError(
         typeof error?.message === "string"
           ? error.message
           : "AMSoft API returned HTTP " + response.status + ".",
@@ -109,7 +109,7 @@ class Speech {
       );
     }
     if (typeof data?.score !== "number" || !Array.isArray(data.words)) {
-      throw new AMSoftError(
+      throw new AMSError(
         "AMSoft API returned an invalid assessment.",
         response.status,
         "invalid_response",
@@ -120,10 +120,10 @@ class Speech {
   }
 }
 
-export class AMSoft {
+export class AMS {
   readonly speech: Speech;
 
-  constructor({ apiKey, baseUrl = "https://amsoft.vn" }: AMSoftOptions) {
+  constructor({ apiKey, baseUrl = "https://amsoft.vn" }: AMSOptions) {
     const key = apiKey.trim();
     if (!key) throw new TypeError("An AMSoft account API key is required.");
     this.speech = new Speech(key, baseUrl);

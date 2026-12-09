@@ -1,4 +1,4 @@
-# AMSoft SDK
+# AMS SDK
 
 Score English WAV recordings with the [AMSoft Pronunciation Assessment API].
 The SDK returns overall scores, word scores, syllables, phonemes, and timing.
@@ -9,18 +9,17 @@ keys in your backend. The [request examples] cover all four SDKs.
 ## Install version 0.1.0
 
 ```sh
-release=https://github.com/anhminhsoft/amsoft-sdk/releases/download/v0.1.0
-npm install "$release/amsoft-sdk-0.1.0.tgz"
-python -m pip install "$release/amsoft_sdk-0.1.0-py3-none-any.whl"
+npm install amsoft-sdk
+python -m pip install amsoft-sdk
 ```
 
 Use Node.js 22 or newer and Python 3.11 or newer.
 
 In Xcode, add this repository as a Swift package from version 0.1.0.
-Select the `AMSoftSDK` product for your target. The minimum is iOS 15.
+Select the `AMSSDK` product for your target. The minimum is iOS 15.
 
-On Android, place `amsoft-sdk-android-0.1.0.jar` from the release in
-`app/libs` and add `implementation(files("libs/amsoft-sdk-android-0.1.0.jar"))`
+On Android, place `ams-sdk-android-0.1.0.jar` from the release in
+`app/libs` and add `implementation(files("libs/ams-sdk-android-0.1.0.jar"))`
 to Gradle. Include the Internet permission and call from a background thread.
 
 [AMSoft Pronunciation Assessment API]: https://amsoft.vn/docs

@@ -1,6 +1,6 @@
-"""AMSoft SDK for Python."""
+"""AMS SDK for Python."""
 
-from ._client import AMSoft, AMSoftError
+from ._client import AMS, AMSError
 from ._types import (
     PhonemeScore,
     PronunciationAssessment,
@@ -9,8 +9,8 @@ from ._types import (
 )
 
 __all__ = [
-    "AMSoft",
-    "AMSoftError",
+    "AMS",
+    "AMSError",
     "PhonemeScore",
     "PronunciationAssessment",
     "SyllableScore",

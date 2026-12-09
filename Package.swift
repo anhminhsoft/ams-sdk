@@ -2,15 +2,15 @@
 import PackageDescription
 
 let package = Package(
-    name: "AMSoftSDK",
+    name: "AMSSDK",
     platforms: [.iOS(.v15), .macOS(.v12)],
-    products: [.library(name: "AMSoftSDK", targets: ["AMSoftSDK"])],
+    products: [.library(name: "AMSSDK", targets: ["AMSSDK"])],
     targets: [
-        .target(name: "AMSoftSDK", path: "ios/Sources/AMSoftSDK"),
+        .target(name: "AMSSDK", path: "ios/Sources/AMSSDK"),
         .testTarget(
-            name: "AMSoftSDKTests",
-            dependencies: ["AMSoftSDK"],
-            path: "ios/Tests/AMSoftSDKTests"
+            name: "AMSSDKTests",
+            dependencies: ["AMSSDK"],
+            path: "ios/Tests/AMSSDKTests"
         ),
     ]
 )

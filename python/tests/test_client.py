@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from amsoft_sdk import AMSoft, AMSoftError
+from amsoft_sdk import AMS, AMSError
 
 import httpx
 
@@ -47,7 +47,7 @@ class SpeechClientTest(TestCase):
             audio = Path(directory) / "recording.wav"
             audio.write_bytes(b"RIFF")
             with patch("amsoft_sdk._client.httpx.post", side_effect=post):
-                client = AMSoft(api_key="example-key")
+                client = AMS(api_key="example-key")
                 result = client.speech.assess_pronunciation(
                     audio=audio, reference_text="Good morning."
                 )
@@ -64,8 +64,8 @@ class SpeechClientTest(TestCase):
         with patch(
             "amsoft_sdk._client.httpx.post", return_value=response
         ) as post:
-            with self.assertRaises(AMSoftError) as context:
-                AMSoft(api_key="example-key").speech.assess_pronunciation(
+            with self.assertRaises(AMSError) as context:
+                AMS(api_key="example-key").speech.assess_pronunciation(
                     audio=b"RIFF", reference_text="Good morning."
                 )
 

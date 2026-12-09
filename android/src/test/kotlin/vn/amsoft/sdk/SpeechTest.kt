@@ -34,8 +34,8 @@ class SpeechTest {
         server.start()
         try {
             val url = "http://127.0.0.1:${server.address.port}"
-            val client = AMSoft(apiKey = "example-key", baseUrl = url)
-            val error = assertFailsWith<AMSoftError> {
+            val client = AMS(apiKey = "example-key", baseUrl = url)
+            val error = assertFailsWith<AMSError> {
                 client.speech.assessPronunciation(
                     "RIFF".toByteArray(), "Good morning.",
                 )

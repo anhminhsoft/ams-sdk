@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { AMSoft, AMSoftError } from "../dist/index.js";
+import { AMS, AMSError } from "../dist/index.js";
 
 const response = {
   rubric: "read-aloud-v1",
@@ -38,8 +38,8 @@ test("assesses a recording with Bearer auth and a multipart WAV", async (t) => {
     assert.deepEqual(new Uint8Array(await file.arrayBuffer()), wav);
     return Response.json(response);
   });
-  const amsoft = new AMSoft({ apiKey: "example-key" });
-  const result = await amsoft.speech.assessPronunciation({
+  const ams = new AMS({ apiKey: "example-key" });
+  const result = await ams.speech.assessPronunciation({
     audio: wav,
     referenceText: "Good morning.",
   });
@@ -53,14 +53,14 @@ test("exposes HTTP status, error code, and Retry-After", async (t) => {
       { status: 429, headers: { "Retry-After": "9" } },
     ),
   );
-  const amsoft = new AMSoft({ apiKey: "example-key" });
+  const ams = new AMS({ apiKey: "example-key" });
   await assert.rejects(
-    amsoft.speech.assessPronunciation({
+    ams.speech.assessPronunciation({
       audio: new Blob(["RIFF"]),
       referenceText: "Good morning.",
     }),
     (error) =>
-      error instanceof AMSoftError &&
+      error instanceof AMSError &&
       error.status === 429 &&
       error.code === "speech_quota" &&
       error.message === "Speech quota reached." &&

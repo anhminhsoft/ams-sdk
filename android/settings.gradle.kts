@@ -1,1 +1,1 @@
-rootProject.name = "amsoft-sdk-android"
+rootProject.name = "ams-sdk-android"
